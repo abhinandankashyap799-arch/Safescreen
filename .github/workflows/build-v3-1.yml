@@ -1,0 +1,27 @@
+name: Build SafeScreen 3.1 APK
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Extract source and build
+        run: |
+          unzip -q SafeScreen-3.1-Cloud.zip -d app-source
+          bash app-source/build-cloud.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SafeScreen-3.1-AI
+          path: app-source/output/
+          if-no-files-found: error
+          retention-days: 3
